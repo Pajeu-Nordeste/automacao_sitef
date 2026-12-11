@@ -69,9 +69,9 @@ ESPERA_RETRY_MS = 2_000
 
 CONTAS = ("USU_PJEU", "USU_ACM")
 ROTULOS_CONTA = {"USU_PJEU": "PJEU", "USU_ACM": "ACM"}
-SELETOR_BOTAO_DOWNLOAD = (
-    "#idTabViewDownloadArquivos\\:idTabelaArquivosDisponiveis\\:0\\:btnDownloadArquivo"
-)
+# O portal pode incluir IDs dinâmicos da tabela e a ordem das linhas pode mudar.
+# O sufixo identifica o botão de download em qualquer linha da tabela.
+SELETOR_BOTAO_DOWNLOAD = "[id$='btnDownloadArquivo']"
 SELETOR_ABA_DETALHES = (
     "#idFormularioRelatorioTransacoesResult\\:tabResult\\:tabDetalhes_header"
 )
@@ -251,7 +251,10 @@ def abrir_pagina_downloads(page: Page) -> Locator:
         page, "text=Download de Arquivos", "submenu Download de Arquivos"
     ).click()
     return aguardar_locator(
-        page, SELETOR_BOTAO_DOWNLOAD, "botão de download da primeira linha"
+        page,
+        SELETOR_BOTAO_DOWNLOAD,
+        "botão de download de um arquivo disponível",
+        timeout=60,
     )
 
 def fechar_dialogo_nps(page: Page) -> None:
